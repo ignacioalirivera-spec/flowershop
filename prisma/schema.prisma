@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model categorias {
+  id_categoria     Int         @id @default(autoincrement())
+  nombre_categoria String      @db.VarChar(100)
+  productos        productos[]
+}
+
+model detalle_pedido {
+  id_detalle  Int        @id @default(autoincrement())
+  id_pedido   Int?
+  id_producto Int?
+  cantidad    Int?
+  subtotal    Decimal?   @db.Decimal(10, 2)
+  pedidos     pedidos?   @relation(fields: [id_pedido], references: [id_pedido], onDelete: NoAction, onUpdate: NoAction, map: "detalle_pedido_ibfk_1")
+  productos   productos? @relation(fields: [id_producto], references: [id_producto], onDelete: NoAction, onUpdate: NoAction, map: "detalle_pedido_ibfk_2")
+
+  @@index([id_pedido], map: "id_pedido")
+  @@index([id_producto], map: "id_producto")
+}
+
+model pedidos {
+  id_pedido      Int              @id @default(autoincrement())
+  id_usuario     Int?
+  fecha          DateTime?        @default(now()) @db.Timestamp(0)
+  total          Decimal?         @db.Decimal(10, 2)
+  estado         String?          @db.VarChar(50)
+  detalle_pedido detalle_pedido[]
+  usuarios       usuarios?        @relation(fields: [id_usuario], references: [id_usuario], onDelete: NoAction, onUpdate: NoAction, map: "pedidos_ibfk_1")
+
+  @@index([id_usuario], map: "id_usuario")
+}
+
+model productos {
+  id_producto    Int              @id @default(autoincrement())
+  nombre         String           @db.VarChar(100)
+  descripcion    String?          @db.Text
+  precio         Decimal?         @db.Decimal(10, 2)
+  stock          Int?
+  id_categoria   Int?
+  detalle_pedido detalle_pedido[]
+  categorias     categorias?      @relation(fields: [id_categoria], references: [id_categoria], onDelete: NoAction, onUpdate: NoAction, map: "productos_ibfk_1")
+
+  @@index([id_categoria], map: "id_categoria")
+}
+
+model usuarios {
+  id_usuario     Int       @id @default(autoincrement())
+  nombre         String    @db.VarChar(100)
+  email          String    @unique(map: "email") @db.VarChar(100)
+  password       String    @db.VarChar(255)
+  fecha_registro DateTime? @default(now()) @db.Timestamp(0)
+  pedidos        pedidos[]
+}

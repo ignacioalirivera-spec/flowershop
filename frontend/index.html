@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower Shop</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🌸 Flower Shop 🌸</h1>
+        <p>Tu Portal de Flores</p>
+    </header>
+
+    <div class="container">
+
+        <div class="card main-panel" style="text-align:center;">
+
+            <div class="welcome-banner">
+                ✨ Nuestro compromiso es llenar de belleza tu día ✨
+            </div>
+
+            <h2 style="font-size:2.2rem; margin-bottom:10px;">
+                Tu tienda de flores en línea para cada ocasión especial
+            </h2>
+
+            <p class="subtitle">
+                Carga tu carrito, navega por nuestros catálogos y realiza tus compras de manera sencilla y segura.
+            </p>
+
+            <div class="button-group" style="margin-bottom:30px;">
+
+                <a href="register.html">
+                    <button class="btn-primary">
+                        📝 Registro
+                    </button>
+                </a>
+
+                <a href="login.html">
+                    <button class="btn-secondary">
+                        🔑 Iniciar Sesión
+                    </button>
+                </a>
+
+            </div>
+
+            <hr style="border:0; height:1px; background:linear-gradient(to right, transparent, #d1527a, transparent); margin:30px 0;">
+
+            <h3>🔍 Regístrate y sé parte de nuestra comunidad floral</h3>
+
+            <div class="features-grid">
+
+                <div class="feature-item">
+                    <span class="feature-icon">💐</span>
+                    <h4>Catálogos Coloridos</h4>
+                    <p>
+                        Explora una gran variedad de arreglos florales para cualquier ocasión especial.
+                    </p>
+                </div>
+
+                <div class="feature-item">
+                    <span class="feature-icon">🛒</span>
+                    <h4>Carrito Dinámico</h4>
+                    <p>
+                        Agrega y elimina productos fácilmente mientras calculamos tus totales automáticamente.
+                    </p>
+                </div>
+
+                <div class="feature-item">
+                    <span class="feature-icon">🚚</span>
+                    <h4>Entrega Rápida</h4>
+                    <p>
+                        Gestiona tus pedidos y recibe flores frescas directamente en tu destino.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 - Proyecto Flower Shop. Diseñado para enamorar.</p>
+    </footer>
+
+<script>
+document.querySelectorAll('.feature-item').forEach(item => {
+
+    item.style.cursor = 'pointer';
+
+    item.addEventListener('click', () => {
+
+        const sesion = localStorage.getItem('userSession');
+
+        if (!sesion) {
+
+            const respuesta = confirm(
+                '⚠️ Debes registrarte o iniciar sesión primero.\n\nPresiona "Aceptar" para registrarte o "Cancelar" para permanecer aquí.'
+            );
+
+            if (respuesta) {
+
+    sessionStorage.removeItem('registroTemporal');
+
+    window.location.href = 'register.html';
+
+}
+
+        }
+
+    });
+
+});
+</script>
+
+<script>
+window.onload = function() {
+
+    document.getElementById('registerForm').reset();
+
+    document.getElementById('nombre').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('password').value = '';
+
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "floreria-fullstack-unificado",
+  "version": "2.5.0",
+  "description": "Proyecto Unificado Node.js para Despliegue de Servidor Único",
+  "main": "app.js",
+  "scripts": {
+    "start": "node backend/app.js",
+    "dev": "node --watch backend/app.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.15.0",
+    "bcrypt": "^6.0.0",
+    "body-parser": "^2.2.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mysql2": "^3.22.4"
+  },
+  "devDependencies": {
+    "prisma": "^6.15.0"
+  }
+}
